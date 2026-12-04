@@ -37,16 +37,16 @@ export default async function Blog() {
 
 ## Why next-webflow?
 
-Every team that puts Webflow content on a Next.js site writes the same glue: a fetch wrapper, hand-written types that drift from the CMS, a cache that's either stale or skipped, a webhook route, a preview workaround. next-webflow is that glue, built once, tested against the real Webflow API, and gentle on its rate limits.
+Every team that puts Webflow content on a Next.js site writes the same glue: a fetch wrapper, hand-written types that drift from the CMS, a cache that's either stale or skipped, a webhook route, a preview workaround. next-webflow does this for you. It's tested against the real Webflow API. To go easy on rate limits, it caches reads, limits parallel requests and retries rate-limited ones.
 
-- **Catch CMS changes before your visitors do.** Types come from your actual collections and fields, Option fields arrive with their names, and references resolve into full items. Run `next-webflow typegen --check` in CI, and a field renamed in Webflow fails your build instead of breaking a page in production.
-- **Publish in Webflow, live on the next request.** Reads are cached by Next.js with tags per site, collection, and item. A signed webhook invalidates exactly what changed: no full rebuilds, no waiting for a cache to expire.
-- **Previews your editors can actually use.** Signed, expiring links open staged content inside your app, with a draft banner and an exit control.
+- **Catch schema changes in CI.** Types come from your actual collections and fields, Option fields arrive with their names, and references resolve into full items. Run `next-webflow typegen --check` in CI, and it fails when your generated types no longer match the site's collections and fields.
+- **Publish in Webflow, live on the next request.** Reads are cached by Next.js with tags per site, collection, and item. A signed webhook invalidates the changed item and its collection, and a site publish invalidates everything. You don't need to rebuild the site or wait for a cache to expire. This applies to the default Data API source; the optional CDN source can lag behind a publish. Deleted items are the exception. They stay until the next site publish.
+- **Draft previews for editors.** Signed, expiring links open staged content inside your app, with a draft banner and an exit control.
 - **Safe Rich Text by default.** The Data API returns Rich Text HTML exactly as stored, scripts included. `WebflowRichText` sanitizes it, turns internal links into `next/link`, and lets you swap any element for your own components.
 
 ### When to use it
 
-**A good fit** if editors manage content in Webflow and developers build the site in Next.js (App Router): blogs, editorial and marketing sites, company websites, resource libraries, documentation, and content catalogs.
+It's **a good fit** if editors manage content in Webflow and developers build the site in Next.js (App Router): blogs, editorial and marketing sites, company websites, resource libraries, documentation, and content catalogs.
 
 **Look elsewhere** if your site is built and hosted entirely in Webflow's Designer, or if you use the Pages Router or another framework. To write to the CMS or manage sites, use Webflow's official SDK, [`webflow-api`](https://github.com/webflow/js-webflow-api): it covers the whole Data API, while next-webflow only reads CMS content for Next.js (with its own client, not the SDK). The two work well together, for example the SDK in a script that creates content and next-webflow to display it.
 
@@ -62,7 +62,7 @@ Continue with the [guide](packages/next-webflow/README.md#quick-start) from step
 
 ## Agent skill
 
-The repository includes an [agent skill](skills/next-webflow/SKILL.md) for AI coding agents (Claude Code, Cursor, Codex and others that read `SKILL.md` files): setup steps, the rules agents most often get wrong (no `runtime` export, no `dangerouslySetInnerHTML` on Rich Text, a separate token for webhooks), recipes and troubleshooting. Install it in your project with:
+The repository includes an [agent skill](skills/next-webflow/SKILL.md) for AI coding agents (Claude Code, Cursor, Codex and others that read `SKILL.md` files). It covers setup steps, the rules agents most often get wrong (no `runtime` export, no `dangerouslySetInnerHTML` on Rich Text, a separate token for webhooks), recipes and troubleshooting. Install it in your project with:
 
 ```bash
 npx skills add crashncrow/next-webflow
@@ -72,7 +72,7 @@ Or copy `skills/next-webflow/` into your agent's skills folder (for Claude Code,
 
 ## Contributing
 
-Bugs and ideas: [issues](https://github.com/crashncrow/next-webflow/issues). Setup, commands and the rules for code changes: [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: report them privately, see [SECURITY.md](SECURITY.md).
+Report bugs and ideas in [issues](https://github.com/crashncrow/next-webflow/issues). [CONTRIBUTING.md](CONTRIBUTING.md) has the setup, commands and rules for code changes. Report security problems privately, as [SECURITY.md](SECURITY.md) explains.
 
 ## License
 

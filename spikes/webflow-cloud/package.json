@@ -21,7 +21,7 @@
     "never-published": "node --env-file=local.env --env-file=seed.env scripts/never-published.mjs"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "^1.20.12",
+    "@opennextjs/cloudflare": "^1.20.20",
     "next": "16.4.2",
     "next-webflow": "file:vendor/next-webflow.tgz",
     "react": "19.3.1",

@@ -377,7 +377,7 @@ Then import from your folder: `import { getItems, type Post } from "@/webflow"`.
 
 **Webflow behavior**, and how next-webflow handles it ([details](https://github.com/crashncrow/next-webflow/blob/main/docs/details.md#known-webflow-behavior)):
 
-- **Deleted items linger in live lists until the next site publish.** Publish the site after deleting items.
+- **Deleted items stay in every live read until the next site publish**, including lookups by slug and by ID. Publish the site after deleting items.
 - **Collections never published** return 404 from Webflow, and every live read of a **site never published** returns 409; in both cases next-webflow returns an empty list (or `null` for a single item).
 - **Webflow sends no webhook when a collection's structure changes.** Renamed and added options still show correctly; rerun typegen to update your types.
 - **Rich Text code blocks come back empty** (`<pre></pre>`), even when created in the editor. Use an HTML embed with `<pre><code>` (paid plans) or a separate field.

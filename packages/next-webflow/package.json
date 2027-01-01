@@ -75,7 +75,7 @@
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
     "msw": "^3.0.8",
-    "next": "^16.4.6",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsdown": "^0.23.7",
@@ -89,8 +89,8 @@
   },
   "dependencies": {
     "domhandler": "^6.0.1",
-    "html-dom-parser": "^8.0.2",
-    "html-react-parser": "^6.1.8"
+    "html-dom-parser": "^8.1.0",
+    "html-react-parser": "^6.1.14"
   },
   "publishConfig": {
     "access": "public"
